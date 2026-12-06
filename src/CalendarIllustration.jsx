@@ -1,4 +1,5 @@
 import React from "react";
+import { assetPath } from "./assetPath.js";
 
 const illustrations = {
   1: ["days-of-week.webp", "A child explorer discovers the seven days of the week"],
@@ -22,7 +23,7 @@ export default function CalendarIllustration({ lessonId }) {
   return (
     <figure className="calendar-illustration">
       <img
-        src={`/clock-learning/images/calendar/${file}`}
+        src={assetPath(`images/calendar/${file}`)}
         alt={alt}
         loading="lazy"
         decoding="async"
