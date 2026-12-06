@@ -1,4 +1,5 @@
 import React from "react";
+import { assetPath } from "./assetPath.js";
 const illustrations = {
 1:["01-our-home-planet.webp","The explorers discover Earth, our home planet."],
 2:["02-globes-and-maps.webp","The explorers use a globe and map to find places."],
@@ -15,5 +16,5 @@ const illustrations = {
 };
 export default function EarthSpaceIllustration({lessonId}) {
  const [file,alt]=illustrations[lessonId]||illustrations[1];
- return <figure className="calendar-illustration earth-space-illustration"><img src={`/clock-learning/images/earth-space/${file}`} alt={alt} loading="lazy" decoding="async"/></figure>;
+ return <figure className="calendar-illustration earth-space-illustration"><img src={assetPath(`images/earth-space/${file}`)} alt={alt} loading="lazy" decoding="async"/></figure>;
 }
