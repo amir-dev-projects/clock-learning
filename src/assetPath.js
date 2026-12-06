@@ -1,9 +1,9 @@
-// Resolve public image paths for both GitHub Pages and Cloudflare Pages.
-// GitHub Pages and the fatemi.me subpath use /clock-learning/; the standalone
-// Cloudflare Pages project is served from its root.
+// Resolve public image paths for each hosting environment.
+// GitHub Pages and fatemi.me serve this app under /clock-learning/.
+// The standalone Cloudflare Pages project serves it from the domain root.
 export function assetPath(path) {
-  const base = window.location.pathname.startsWith("/clock-learning/") || window.location.pathname === "/clock-learning"
-    ? "/clock-learning/"
-    : "/";
-  return base + path.replace(/^\/+/, "");
+  const host = window.location.hostname;
+  const isSubpathHost = host === "amir-dev-projects.github.io" || host === "fatemi.me" || host === "www.fatemi.me";
+  const base = isSubpathHost ? "/clock-learning/" : "/";
+  return base + path.replace(/^\\/+/, "");
 }
